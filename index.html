@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>स्वतंत्रता दिवस की शुभकामनाएं</title>
+<style>
+    /* सामान्य बॉडी स्टाइल */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif; /* सुंदर फ़ॉन्ट */
+        color: #fff;
+        text-align: center;
+        overflow: hidden; /* स्क्रॉलिंग रोकें */
+        /* तिरंगा ग्रेडिएंट बैकग्राउंड */
+        background: radial-gradient(circle at center, #ff9933, #ffffff, #138808);
+        animation: bgGlow 6s infinite alternate; /* बैकग्राउंड में चमक एनिमेशन */
+    }
+
+    /* बैकग्राउंड ग्लो एनिमेशन के लिए कीफ्रेम्स */
+    @keyframes bgGlow {
+        0% { background: radial-gradient(circle at center, #ff9933, #ffffff, #138808); }
+        50% { background: radial-gradient(circle at center, #ffa64d, #ffffff, #1aa34a); }
+        100% { background: radial-gradient(circle at center, #ff9933, #ffffff, #138808); }
+    }
+
+    /* मुख्य सामग्री के लिए कंटेनर */
+    .content {
+        position: relative;
+        z-index: 2; /* कैनवास के ऊपर सामग्री रखें */
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    /* ध्वज (झंडा) स्टाइल */
+    .flag {
+        max-width: 260px; /* ध्वज का आकार */
+        margin-top: 20px;
+        animation: pulse 3s infinite; /* पल्स एनिमेशन */
+        border: 4px solid gold; /* सुनहरा बॉर्डर */
+        border-radius: 15px; /* गोल कोने */
+        box-shadow: 0 0 20px gold; /* सुनहरी छाया */
+    }
+
+    /* पल्स एनिमेशन के लिए कीफ्रेम्स */
+    @keyframes pulse {
+        0%,100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    /* मुख्य शीर्षक H1 स्टाइल */
+    h1 {
+        font-size: 2.8em;
+        color: gold;
+        /* टेक्स्ट पर सुनहरी और तिरंगे की छाया */
+        text-shadow: 0 0 15px #ff0, 0 0 30px orange, 0 0 50px green;
+        margin-top: 15px;
+    }
+
+    /* उप-शीर्षक H2 स्टाइल */
+    h2 {
+        font-size: 1.3em;
+        color: #fff9dc; /* हल्का पीला रंग */
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px #ff9, 0 0 15px #f90; /* टेक्स्ट पर हल्की छाया */
+    }
+
+    /* नाम इनपुट बॉक्स स्टाइल */
+    input {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        width: 80%;
+        max-width: 300px;
+        font-size: 1em;
+        margin-bottom: 10px;
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* बटन स्टाइल */
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 50px;
+        background: #25D366; /* व्हाट्सएप हरा */
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        animation: pulse 2s infinite;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px; /* आइकन और टेक्स्ट के बीच गैप */
+        box-shadow: 0 0 15px #25D366;
+        font-family: 'Poppins', sans-serif;
+        margin-top: 15px;
+    }
+
+    /* व्हाट्सएप आइकन स्टाइल */
+    button img {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* कैनवास (आतिशबाजी और कणों के लिए) स्टाइल */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 0; /* बैकग्राउंड में रखें */
+        pointer-events: none; /* क्लिक को अक्षम करें */
+    }
+</style>
+</head>
+<body>
+
+<!-- आतिशबाजी और कणों के प्रभाव के लिए कैनवास तत्व -->
+<canvas id="particles"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="content">
+    <!-- ध्यान दें: 'flag.gif' फ़ाइल इस HTML फ़ाइल के साथ एक ही फ़ोल्डर में होनी चाहिए। -->
+    <img src="flag.gif" alt="भारतीय ध्वज" class="flag">
+    <h1>🇮🇳 स्वतंत्रता दिवस की शुभकामनाएं 🎉</h1>
+    <h2 id="wishText"></h2>
+
+    <div id="nameInputArea">
+        <input type="text" id="nameInput" placeholder="अपना नाम लिखें">
+        <br>
+        <button onclick="generateLink()">
+            <!-- व्हाट्सएप आइकन SVG से लिया गया है -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon">
+            WhatsApp पर शेयर करें
+        </button>
+    </div>
+    
+    <!-- ऑडियो फ़ाइल, जो छिपी हुई है -->
+    <!-- ध्यान दें: 'indiaflag.mp3' फ़ाइल इस HTML फ़ाइल के साथ एक ही फ़ोल्डर में होनी चाहिए। -->
+    <audio id="anthem" src="indiaflag.mp3" loop></audio>
+</div>
+
+<script>
+// --- जावास्क्रिप्ट ---
+
+// 1. यूआरएल से नाम प्राप्त करना और शुभकामना संदेश दिखाना
+const params = new URLSearchParams(window.location.search);
+// यदि यूआरएल में नाम है, तो उसका उपयोग करें, अन्यथा 'भारतवासी' का उपयोग करें
+let senderName = params.get('name') || 'भारतवासी';
+document.getElementById('wishText').innerText = `${senderName} की तरफ से आपको स्वतंत्रता दिवस की हार्दिक शुभकामनाएं 🇮🇳`;
+
+// 2. व्हाट्सएप शेयर लिंक बनाने का फ़ंक्शन
+function generateLink() {
+    let name = document.getElementById('nameInput').value.trim();
+    if(!name) { 
+        alert('कृपया अपना नाम लिखें'); 
+        return; 
+    }
+    // वर्तमान यूआरएल के साथ नाम पैरामीटर जोड़कर शेयर लिंक बनाना
+    let shareUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(name)}`;
+    
+    // वेब शेयर एपीआई का उपयोग करना (यदि समर्थित है)
+    if (navigator.share) {
+        navigator.share({
+            title: 'स्वतंत्रता दिवस की शुभकामनाएं',
+            text: `🇮🇳 ${name} की तरफ से आपको स्वतंत्रता दिवस की हार्दिक शुभकामनाएं!`,
+            url: shareUrl
+        });
+    } else {
+        // फॉलबैक के रूप में व्हाट्सएप लिंक खोलना
+        window.open(`https://wa.me/?text=${encodeURIComponent(`🇮🇳 स्वतंत्रता दिवस की शुभकामनाएं!\n${name} की तरफ से भेजा गया\n👇नीचे दिए गए लिंक पर क्लिक करें👇\n` + shareUrl)}`);
+    }
+}
+
+// 3. पहली बार क्लिक पर संगीत चलाने का फ़ंक्शन
+const anthem = document.getElementById("anthem");
+// पूरे पेज पर एक क्लिक इवेंट श्रोता जोड़ें
+document.body.addEventListener('click', function() {
+    // अगर संगीत रुका हुआ है, तो उसे चलाएं
+    if (anthem.paused) {
+        anthem.play();
+    }
+}, { once: true }); // '{ once: true }' यह सुनिश्चित करता है कि यह इवेंट केवल एक बार ही चलेगा।
+
+// 4. आतिशबाजी का प्रभाव
+const fireworksCanvas = document.getElementById('fireworks');
+const fctx = fireworksCanvas.getContext('2d');
+fireworksCanvas.width = window.innerWidth;
+fireworksCanvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+    fireworksCanvas.width = window.innerWidth;
+    fireworksCanvas.height = window.innerHeight;
+});
+
+function random(min, max) { return Math.random() * (max - min) + min; }
+let particlesFW = [];
+
+function createFirework() {
+    let x = random(0, fireworksCanvas.width);
+    let y = random(0, fireworksCanvas.height / 2);
+    let count = random(80, 150);
+    const colors = ['#FF9933', '#FFFFFF', '#138808', 'gold'];
+    for (let i = 0; i < count; i++) {
+        particlesFW.push({
+            x: x, y: y,
+            angle: random(0, Math.PI * 2),
+            speed: random(2, 5),
+            radius: random(2, 4),
+            life: 0,
+            maxLife: random(40, 100),
+            color: colors[Math.floor(random(0, colors.length))]
+        });
+    }
+}
+
+function drawFireworks() {
+    fctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+    particlesFW.forEach((p, i) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.speed *= 0.98; // धीरे-धीरे धीमा करें
+        p.life++;
+        fctx.beginPath();
+        fctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        fctx.fillStyle = p.color;
+        fctx.globalAlpha = 1 - p.life / p.maxLife; // धीरे-धीरे अदृश्य करें
+        fctx.fill();
+        fctx.globalAlpha = 1;
+        if (p.life >= p.maxLife) particlesFW.splice(i, 1);
+    });
+}
+
+setInterval(createFirework, 600);
+function animateFW() { 
+    drawFireworks(); 
+    requestAnimationFrame(animateFW); 
+}
+animateFW();
+
+// 5. बैकग्राउंड में चमकते कणों का प्रभाव
+const partCanvas = document.getElementById('particles');
+const pctx = partCanvas.getContext('2d');
+partCanvas.width = window.innerWidth;
+partCanvas.height = window.innerHeight;
+let bgParticles = [];
+
+for (let i = 0; i < 80; i++) {
+    bgParticles.push({
+        x: Math.random() * partCanvas.width,
+        y: Math.random() * partCanvas.height,
+        radius: Math.random() * 3 + 1,
+        speedX: (Math.random() - 0.5) * 0.5,
+        speedY: (Math.random() - 0.5) * 0.5,
+        color: 'rgba(255, 255, 255, 0.7)'
+    });
+}
+
+function animateParticles() {
+    pctx.clearRect(0, 0, partCanvas.width, partCanvas.height);
+    bgParticles.forEach(p => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        if (p.x < 0 || p.x > partCanvas.width) p.speedX *= -1;
+        if (p.y < 0 || p.y > partCanvas.height) p.speedY *= -1;
+        pctx.beginPath();
+        pctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        pctx.fillStyle = p.color;
+        pctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+</script>
+
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'bdf3fa51705f3f9ad1ff9993e0004aff',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/bdf3fa51705f3f9ad1ff9993e0004aff/invoke.js"></script>
